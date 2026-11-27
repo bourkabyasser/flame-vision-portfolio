@@ -4,9 +4,38 @@
   html {
     font-family: 'Inter', sans-serif;
     scroll-behavior: smooth;
+    background-color: #000000;
   }
   body {
     background-color: #000000;
     color: #ffffff;
+    overflow-x: hidden;
   }
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Signature Flame Vision UI/UX tokens & surfaces */
+.fv-glass-pill {
+  position: relative;
+  background: linear-gradient(90deg, #ff5a00 0%, rgba(255, 90, 0, 0.35) 55%, rgba(255, 255, 255, 0.06) 100%);
+  border: 1px solid rgba(255, 130, 60, 0.45);
+  box-shadow: 0 0 28px rgba(255, 90, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fv-glass-pill:hover {
+  background: linear-gradient(90deg, #ff6d1f 0%, rgba(255, 109, 31, 0.55) 65%, rgba(255, 255, 255, 0.14) 100%);
+  border-color: rgba(255, 160, 95, 0.8);
+}
+
+.fv-ember-surface {
+  background: radial-gradient(circle at 50% 0%, rgba(255, 72, 0, 0.14) 0%, #1a0400 45%, #070100 100%);
 }
