@@ -40,7 +40,7 @@ export default function SideNav() {
       className="fixed left-5 top-1/2 z-30 -translate-y-1/2 hidden lg:flex flex-col items-center gap-3"
     >
       {/* Outer frosted dual-rim frame */}
-      <div className="relative rounded-full p-[3px] border border-white/15 bg-white/[0.03] backdrop-blur-2xl shadow-[0_16px_50px_rgba(0,0,0,0.75)]">
+      <div className="fv-liquid-glass relative rounded-full p-[3px] shadow-[0_16px_50px_rgba(0,0,0,0.75)]">
         {/* Subtle cobalt-to-ember specular glow behind capsule */}
         <div
           className="pointer-events-none absolute -inset-[1px] rounded-full opacity-55"

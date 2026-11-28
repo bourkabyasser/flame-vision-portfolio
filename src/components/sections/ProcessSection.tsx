@@ -59,7 +59,7 @@ export default function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative px-6 py-24 md:px-12 lg:px-24 lg:pl-28 bg-black"
+      className="relative bg-black px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-24 lg:pl-28"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -76,7 +76,7 @@ export default function ProcessSection() {
                 04 // Workflow
               </span>
             </div>
-            <h2 className="text-4xl font-black uppercase tracking-tight md:text-5xl text-white">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white sm:text-4xl md:text-5xl">
               Process
             </h2>
           </div>
@@ -96,10 +96,10 @@ export default function ProcessSection() {
                   whileHover={{ x: isActive ? 0 : 3 }}
                   whileTap={{ scale: 0.985 }}
                   transition={SPRING.snappy}
-                  className={`relative w-full text-left rounded-2xl border p-5 transition-colors duration-200 cursor-pointer ${
+                  className={`relative w-full text-left rounded-2xl border p-4 transition-colors duration-200 cursor-pointer sm:p-5 ${
                     isActive
                       ? 'border-orange-500/55'
-                      : 'border-white/10 bg-white/[0.02] hover:border-white/25 hover:bg-white/[0.04]'
+                      : 'fv-liquid-glass hover:border-white/25'
                   }`}
                 >
                   {isActive && (

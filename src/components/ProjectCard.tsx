@@ -42,7 +42,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         y: SPRING.snappy,
         scale: SPRING.snappy,
       }}
-      className={`group relative rounded-2xl border border-white/12 bg-neutral-950/80 backdrop-blur-xl overflow-hidden transition-colors duration-300 ${borderClass}`}
+      className={`fv-glass-card group relative rounded-2xl overflow-hidden transition-colors duration-300 ${borderClass}`}
     >
       {/* Pre-composited hover aura (pure opacity transition, zero box-shadow repaint) */}
       <div
@@ -83,13 +83,13 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                 loop
                 muted
                 playsInline
-                className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.04]"
               />
             ) : (
               <img
                 src={project.media_url}
                 alt={project.title}
-                className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-[1.04]"
                 loading="lazy"
               />
             )

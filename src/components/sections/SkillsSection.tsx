@@ -23,7 +23,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative border-y border-white/10 bg-black px-6 py-24 md:px-12 lg:px-24 lg:pl-28"
+      className="relative border-y border-white/10 bg-black px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-24 lg:pl-28"
     >
       <div className="mx-auto max-w-6xl">
         <motion.div
@@ -40,7 +40,7 @@ export default function SkillsSection() {
                 03 // Capabilities
               </span>
             </div>
-            <h2 className="text-4xl font-black uppercase tracking-tight md:text-5xl text-white">
+            <h2 className="text-3xl font-black uppercase tracking-tight text-white sm:text-4xl md:text-5xl">
               Skills &amp; Tools
             </h2>
           </div>
@@ -52,7 +52,7 @@ export default function SkillsSection() {
           whileInView="visible"
           viewport={VIEWPORT_ONCE}
           variants={staggerGrid}
-          className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4"
+          className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4"
         >
           {SKILLS.map((skill) => (
             <motion.div
@@ -61,7 +61,7 @@ export default function SkillsSection() {
               whileHover={{ y: -4 }}
               whileTap={{ scale: 0.97 }}
               transition={SPRING.snappy}
-              className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#140400]/80 p-6 backdrop-blur-xl transition-colors duration-300 hover:border-orange-500/45 cursor-default"
+              className="fv-glass-card group relative min-w-0 overflow-hidden rounded-2xl p-4 transition-colors duration-300 hover:border-orange-500/45 cursor-default sm:p-6"
             >
               {/* Soft radial solar glow (pure GPU opacity crossfade, zero blur filter) */}
               <div

@@ -49,7 +49,7 @@ export default function LandingPage() {
   const placeholderCount = needsPlaceholders ? 4 - projects.length : 0;
 
   return (
-    <div className="relative bg-black text-white font-sans selection:bg-orange-500 selection:text-white antialiased overflow-x-hidden flex flex-col min-h-screen">
+    <div className="relative bg-black text-white font-sans selection:bg-orange-500 selection:text-white antialiased flex flex-col min-h-screen">
       {/* Fixed top navbar */}
       <Navbar />
 
@@ -59,31 +59,39 @@ export default function LandingPage() {
       {/* Hero section with new video */}
       <Hero />
 
-      {/* ── Selected Works Section ─────────────────────── */}
-      <section
-        id="works"
-        className="relative z-10 border-t border-white/10 bg-black px-6 py-24 md:px-12 lg:px-24 lg:pl-28"
-      >
+      {/* Selected Works — content scrolls over a stationary orange streak field */}
+      <section id="works" className="fv-streak-section relative z-10">
+        <div className="fv-streak-pin" aria-hidden="true">
+          <img
+            src="/assets/orange-light-streaks.jpg"
+            alt=""
+            className="fv-streak-img"
+            decoding="async"
+          />
+          <div className="fv-streak-veil" />
+        </div>
+
+        <div className="relative z-10 px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-24 lg:pl-28">
         <div className="mx-auto max-w-6xl">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={VIEWPORT_ONCE}
             variants={sectionHeaderReveal}
-            className="mb-14 flex items-end justify-between border-b border-white/10 pb-5"
+            className="mb-10 flex items-end justify-between border-b border-white/15 pb-5 sm:mb-14"
           >
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-3 mb-2">
-                <span className="h-2 w-2 rounded-full bg-orange-500" />
-                <span className="text-xs uppercase tracking-[0.24em] text-neutral-400 font-mono">
+                <span className="h-2 w-2 shrink-0 rounded-full bg-orange-500" />
+                <span className="text-[10px] uppercase tracking-[0.18em] text-neutral-200 font-mono sm:text-xs sm:tracking-[0.24em] fv-streak-copy">
                   01 // Portfolio
                 </span>
               </div>
-              <h2 className="text-4xl font-black uppercase tracking-tight md:text-6xl text-white">
+              <h2 className="fv-streak-copy text-3xl font-black uppercase tracking-tight text-white sm:text-4xl md:text-6xl">
                 Selected Works
               </h2>
             </div>
-            <ArrowDownLeft className="hidden sm:block h-5 w-5 text-neutral-500" aria-hidden="true" />
+            <ArrowDownLeft className="hidden sm:block h-5 w-5 text-neutral-200" aria-hidden="true" />
           </motion.div>
 
           <AnimatePresence mode="wait">
@@ -103,7 +111,7 @@ export default function LandingPage() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: DURATION.fast, ease: EASE.apple }}
-                className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
               >
                 {/* Real Supabase fetched projects */}
                 {projects.map((project, index) => (
@@ -125,7 +133,7 @@ export default function LandingPage() {
                         y: SPRING.snappy,
                         scale: SPRING.snappy,
                       }}
-                      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0402]/70 backdrop-blur-xl select-none transition-colors duration-300 hover:border-orange-500/35"
+                      className="fv-glass-card group relative flex flex-col overflow-hidden rounded-2xl select-none transition-colors duration-300 hover:border-orange-400/45"
                     >
                       {/* Minimal PROJECT.EXE window top bar */}
                       <div className="flex items-center justify-between border-b border-white/10 bg-black/70 px-3.5 py-2 font-mono text-[10px] tracking-[0.18em] text-neutral-500">
@@ -160,6 +168,7 @@ export default function LandingPage() {
             )}
           </AnimatePresence>
         </div>
+        </div>
       </section>
 
       {/* ── Additional Sections ────────────────────────── */}
@@ -171,7 +180,7 @@ export default function LandingPage() {
       </div>
 
       {/* ── Footer ─────────────────────────────────────── */}
-      <footer className="relative z-10 border-t border-white/10 bg-black px-6 py-10 md:px-12 lg:pl-28">
+      <footer className="relative z-10 border-t border-white/10 bg-black px-4 py-10 sm:px-6 md:px-12 lg:pl-28 safe-pb">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-3">
             <span className="text-sm font-bold tracking-wider uppercase text-white">
@@ -191,7 +200,7 @@ export default function LandingPage() {
               whileHover={{ y: -2, scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               transition={SPRING.snappy}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-neutral-400 transition-colors duration-200 hover:border-orange-500/50 hover:text-white"
+              className="fv-liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-neutral-300 transition-colors duration-200 hover:text-white"
               aria-label="Instagram"
             >
               <InstagramIcon size={17} />
@@ -203,7 +212,7 @@ export default function LandingPage() {
               whileHover={{ y: -2, scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               transition={SPRING.snappy}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-neutral-400 transition-colors duration-200 hover:border-orange-500/50 hover:text-white"
+              className="fv-liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-neutral-300 transition-colors duration-200 hover:text-white"
               aria-label="YouTube"
             >
               <YouTubeIcon size={17} />
@@ -213,7 +222,7 @@ export default function LandingPage() {
               whileHover={{ y: -2, scale: 1.06 }}
               whileTap={{ scale: 0.92 }}
               transition={SPRING.snappy}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-neutral-400 transition-colors duration-200 hover:border-orange-500/50 hover:text-white"
+              className="fv-liquid-glass flex h-11 w-11 items-center justify-center rounded-full text-neutral-300 transition-colors duration-200 hover:text-white"
               aria-label="Email Contact"
             >
               <Mail size={17} />

@@ -39,7 +39,7 @@ export default function ContactFolderCTA() {
     <section
       ref={sectionRef}
       id="contact"
-      className="relative overflow-hidden bg-black px-6 py-28 md:px-12 lg:px-24 lg:pl-28"
+      className="relative overflow-hidden bg-black px-4 py-16 sm:px-6 sm:py-24 md:px-12 md:py-28 lg:px-24 lg:pl-28"
     >
       {/* Hidden SVG clipPath definition for the notched folder card */}
       <svg className="absolute h-0 w-0" aria-hidden="true">
@@ -125,7 +125,7 @@ export default function ContactFolderCTA() {
               Folder // Inquiry
             </span>
 
-            <h2 className="max-w-2xl text-3xl sm:text-5xl md:text-[54px] font-black uppercase leading-[1.02] tracking-tight text-white">
+            <h2 className="max-w-2xl text-[1.65rem] sm:text-5xl md:text-[54px] font-black uppercase leading-[1.05] tracking-tight text-white">
               Want Us To Build Your Next Digital Experience?
             </h2>
 

@@ -16,7 +16,7 @@ const STATS = [
 
 export default function AboutSection() {
   return (
-    <section id="about" className="relative px-6 py-24 md:px-12 lg:px-24 lg:pl-28">
+    <section id="about" className="relative px-4 py-16 sm:px-6 sm:py-20 md:px-12 md:py-24 lg:px-24 lg:pl-28">
       <div className="mx-auto max-w-6xl">
         {/* Hairline rule + section eyebrow */}
         <motion.div
@@ -28,7 +28,7 @@ export default function AboutSection() {
         >
           <div className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-orange-500" />
-            <span className="font-mono text-xs uppercase tracking-[0.24em] text-neutral-400">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400 sm:text-xs sm:tracking-[0.24em]">
               02 // Studio Direction
             </span>
           </div>
@@ -55,7 +55,7 @@ export default function AboutSection() {
             transition={{ duration: DURATION.base, ease: EASE.apple, delay: 0.08 }}
             className="lg:col-span-6"
           >
-            <div className="fv-ember-surface relative overflow-hidden rounded-3xl border border-white/12 p-8 sm:p-10">
+            <div className="fv-ember-surface relative overflow-hidden rounded-3xl border border-white/12 p-6 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
               {/* Soft radial solar glow (pure gradient, zero blur filter repaint) */}
               <div
                 className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-45"
@@ -69,7 +69,7 @@ export default function AboutSection() {
                 About Flame Vision
               </span>
 
-              <h2 className="relative text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-6">
+              <h2 className="relative text-[1.7rem] sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-white mb-6 leading-[1.05]">
                 Design, Code &amp; Motion In Sync.
               </h2>
 
@@ -86,7 +86,7 @@ export default function AboutSection() {
                 </p>
               </div>
 
-              <div className="relative mt-8 grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              <div className="relative mt-8 grid grid-cols-3 gap-2 border-t border-white/10 pt-6 sm:gap-4">
                 {STATS.map((stat, i) => (
                   <motion.div
                     key={stat.title}
@@ -99,7 +99,7 @@ export default function AboutSection() {
                       delay: 0.14 + i * 0.06,
                     }}
                   >
-                    <div className="text-lg sm:text-xl font-bold text-white">
+                    <div className="text-sm sm:text-xl font-bold text-white leading-tight">
                       {stat.title}
                     </div>
                     <div className="font-mono text-[10px] uppercase tracking-wider text-neutral-400">

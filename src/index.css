@@ -5,37 +5,211 @@
     font-family: 'Inter', sans-serif;
     scroll-behavior: smooth;
     background-color: #000000;
+    /* clip avoids a scroll container, so sticky backgrounds keep working */
+    overflow-x: clip;
   }
   body {
     background-color: #000000;
     color: #ffffff;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-overflow-scrolling: touch;
   }
   code, pre, .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
+  /* Respect prefers-reduced-motion */
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
+  }
+  /* Mobile viewport fix for 100vh issues */
+  :root {
+    --vh: 1vh;
   }
 }
 
-/* Signature Flame Vision UI/UX tokens & surfaces */
+/* ─── Flame Vision Apple Liquid Glass token system ─────────────────── */
+
+/* Primary CTA orange flame pill */
 .fv-glass-pill {
   position: relative;
-  background: linear-gradient(90deg, #ff5a00 0%, rgba(255, 90, 0, 0.35) 55%, rgba(255, 255, 255, 0.06) 100%);
-  border: 1px solid rgba(255, 130, 60, 0.45);
-  box-shadow: 0 0 28px rgba(255, 90, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(12px);
-  transition: border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(
+    105deg,
+    rgba(255, 90, 0, 1) 0%,
+    rgba(255, 90, 0, 0.72) 40%,
+    rgba(255, 130, 60, 0.28) 70%,
+    rgba(255, 255, 255, 0.07) 100%
+  );
+  border: 1px solid rgba(255, 140, 70, 0.55);
+  box-shadow:
+    0 0 32px rgba(255, 90, 0, 0.28),
+    0 2px 12px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  transition:
+    border-color 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
 .fv-glass-pill:hover {
-  background: linear-gradient(90deg, #ff6d1f 0%, rgba(255, 109, 31, 0.55) 65%, rgba(255, 255, 255, 0.14) 100%);
-  border-color: rgba(255, 160, 95, 0.8);
+  background: linear-gradient(
+    105deg,
+    rgba(255, 110, 20, 1) 0%,
+    rgba(255, 110, 20, 0.85) 45%,
+    rgba(255, 150, 80, 0.38) 72%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-color: rgba(255, 170, 100, 0.85);
+  box-shadow:
+    0 0 44px rgba(255, 90, 0, 0.42),
+    0 4px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 }
 
+/* Apple Liquid Glass surface — translucent frosted panel */
+.fv-liquid-glass {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
+  -webkit-backdrop-filter: blur(24px) saturate(140%) brightness(1.04);
+}
+
+.fv-glass-invert:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+/* Heavier glass for nav / menus */
+.fv-glass-nav {
+  background: rgba(10, 10, 12, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+.fv-glass-nav.scrolled {
+  background: rgba(6, 6, 8, 0.88);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Deep ember dark surface for about / info panels */
 .fv-ember-surface {
   background: radial-gradient(circle at 50% 0%, rgba(255, 72, 0, 0.14) 0%, #1a0400 45%, #070100 100%);
 }
+
+/* Interactive cards — dark enough to read, thin enough to show the scene behind */
+.fv-glass-card {
+  background: rgba(10, 8, 7, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+@media (max-width: 768px) {
+  .fv-glass-card,
+  .fv-liquid-glass {
+    background: rgba(10, 8, 7, 0.78);
+    backdrop-filter: blur(8px) saturate(140%);
+    -webkit-backdrop-filter: blur(8px) saturate(140%);
+  }
+}
+
+/* ─── Stationary orange light streaks (sticky, not background-attachment) ── */
+.fv-streak-section {
+  position: relative;
+  isolation: isolate;
+  background: #000;
+}
+.fv-streak-pin {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fv-streak-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center center;
+}
+.fv-streak-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.38) 16%, rgba(0, 0, 0, 0.12) 46%, rgba(0, 0, 0, 0.28) 100%);
+}
+.fv-streak-copy {
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+/* Hero video mask: vertical wash on small screens, editorial side fade on desktop */
+.fv-hero-video-mask {
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 70%, transparent 100%);
+}
+.fv-hero-video-mask video {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+@media (min-width: 1024px) {
+  .fv-hero-video-mask {
+    mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 22%, #000 85%, transparent 100%);
+  }
+}
+.fv-hero-scrim {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.45) 28%, rgba(0, 0, 0, 0.28) 58%, rgba(0, 0, 0, 0.96) 100%);
+}
+@media (min-width: 1024px) {
+  .fv-hero-scrim {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.58) 46%, rgba(0, 0, 0, 0.18) 100%),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 22%, transparent 74%, rgba(0, 0, 0, 0.96) 100%);
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgba(255, 150, 80, 0.95);
+  outline-offset: 3px;
+}
+
+/* ─── Mobile-specific helpers ────────────────────────────────────── */
+/* Smooth tap highlight removal on mobile */
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+img, video {
+  max-width: 100%;
+}
+/* Safe-area padding for notched phones */
+.safe-pb { padding-bottom: env(safe-area-inset-bottom, 1rem); }
+.safe-pt { padding-top: env(safe-area-inset-top, 0); }

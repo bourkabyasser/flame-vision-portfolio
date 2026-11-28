@@ -61,7 +61,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen w-full bg-black text-white antialiased overflow-hidden flex flex-col justify-between selection:bg-orange-500 selection:text-white"
+      className="relative min-h-[100svh] w-full bg-black text-white antialiased overflow-hidden flex flex-col justify-between selection:bg-orange-500 selection:text-white"
     >
       {/* ── Lightweight GPU Radial Backdrop (replaces expensive blurred 2nd video) ── */}
       <div
@@ -80,18 +80,10 @@ export default function Hero() {
       {/* ── Primary Crisp Hero Video Stage with Scroll Depth ──────────── */}
       <motion.div
         style={{ y: videoY, scale: videoScale }}
-        className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center lg:justify-end overflow-hidden will-change-transform"
+        className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center lg:justify-end overflow-hidden"
         aria-hidden="true"
       >
-        <div
-          className="relative h-full w-full lg:w-[62%] xl:w-[56%] flex items-center justify-center"
-          style={{
-            maskImage:
-              'linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%)',
-            WebkitMaskImage:
-              'linear-gradient(to right, transparent 0%, black 22%, black 85%, transparent 100%)',
-          }}
-        >
+        <div className="fv-hero-video-mask relative h-full w-full lg:w-[62%] xl:w-[56%] flex items-center justify-center">
           <video
             ref={videoRef}
             src="/hero-video.mp4"
@@ -100,24 +92,18 @@ export default function Hero() {
             muted
             playsInline
             preload="auto"
-            className="h-full w-full object-cover object-center opacity-95"
+            className="h-full w-full object-cover object-center opacity-90 lg:opacity-95"
           />
         </div>
       </motion.div>
 
       {/* ── Editorial Contrast Scrim & Vignette ─────────────────────── */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[2]"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.18) 100%), linear-gradient(180deg, rgba(0,0,0,0.55) 0%, transparent 22%, transparent 74%, rgba(0,0,0,0.96) 100%)',
-        }}
-      />
+      <div className="fv-hero-scrim pointer-events-none absolute inset-0 z-[2]" />
 
       {/* ── Main Content with Staggered Apple Choreography ──────────── */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pt-32 pb-16 md:px-12 lg:pl-24 will-change-transform"
+        className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-5 pt-28 pb-12 sm:px-8 sm:pt-32 md:px-12 lg:pl-24"
       >
         <div className="max-w-3xl">
           {/* Eyebrow Glass Pills */}
@@ -125,9 +111,9 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DURATION.base, ease: EASE.apple, delay: 0.04 }}
-            className="mb-7 flex flex-wrap items-center gap-3"
+            className="mb-6 flex flex-wrap items-center gap-2 sm:mb-7 sm:gap-3"
           >
-            <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-neutral-200 backdrop-blur-xl shadow-[0_0_25px_rgba(255,90,0,0.12)]">
+            <div className="fv-liquid-glass inline-flex max-w-full items-center gap-2.5 rounded-full px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-neutral-100 sm:gap-3 sm:px-4 sm:text-[11px] sm:tracking-[0.24em]">
               <span className="relative flex h-2 w-2">
                 {!reducedMotion && (
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
@@ -137,7 +123,7 @@ export default function Hero() {
               <span>Creative Direction Studio</span>
             </div>
 
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400 backdrop-blur-md">
+            <span className="fv-liquid-glass inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-neutral-300 sm:tracking-[0.2em]">
               <span className="text-blue-400">SYS</span>
               <span>//</span>
               <span>FLAME_VISION.EXE</span>
@@ -145,7 +131,7 @@ export default function Hero() {
           </motion.div>
 
           {/* Staggered Display Headline */}
-          <h1 className="text-5xl font-black uppercase tracking-tighter text-white sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.92] select-none mb-7 drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
+          <h1 className="text-[clamp(2.7rem,12.5vw,6.5rem)] font-black uppercase tracking-tighter text-white sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.9] select-none mb-6 sm:mb-7 drop-shadow-[0_10px_40px_rgba(0,0,0,0.85)]">
             <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
@@ -173,7 +159,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DURATION.base, ease: EASE.apple, delay: 0.28 }}
-            className="mb-10 h-12 overflow-hidden flex items-center"
+            className="mb-8 h-11 overflow-hidden flex items-center sm:mb-10 sm:h-12"
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -182,7 +168,7 @@ export default function Hero() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: -16, opacity: 0 }}
                 transition={{ duration: 0.36, ease: EASE.apple }}
-                className="flex items-center gap-3 text-lg sm:text-2xl font-medium tracking-wide text-neutral-300"
+                className="flex items-center gap-3 text-base sm:text-2xl font-medium tracking-wide text-neutral-300"
               >
                 <span className="h-[2px] w-8 bg-gradient-to-r from-orange-500 to-blue-500 inline-block rounded-full" />
                 <span className="text-white font-semibold">{ROLES[roleIndex]}</span>
@@ -195,7 +181,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: DURATION.base, ease: EASE.apple, delay: 0.36 }}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="flex w-full flex-col items-stretch gap-3 pt-1 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4"
           >
             <motion.button
               onClick={() => scrollToSection('works')}
@@ -203,7 +189,7 @@ export default function Hero() {
               whileHover={{ y: -1.5 }}
               whileTap={{ scale: 0.965 }}
               transition={SPRING.snappy}
-              className="fv-glass-pill group inline-flex items-center gap-3 rounded-full px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white cursor-pointer"
+              className="fv-glass-pill group inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-full px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white cursor-pointer sm:w-auto sm:px-7 sm:tracking-[0.18em]"
             >
               <span>View Selected Works</span>
               <ChevronRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover:translate-x-1" />
@@ -215,7 +201,7 @@ export default function Hero() {
               whileHover={{ y: -1.5 }}
               whileTap={{ scale: 0.965 }}
               transition={SPRING.snappy}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/[0.06] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.18em] text-white backdrop-blur-xl transition-colors duration-200 hover:bg-white hover:text-black cursor-pointer"
+              className="fv-liquid-glass fv-glass-invert inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors duration-200 cursor-pointer sm:w-auto sm:px-7 sm:tracking-[0.18em]"
             >
               <span>Let&apos;s Talk</span>
             </motion.button>
@@ -228,7 +214,7 @@ export default function Hero() {
               whileHover={{ scale: 1.06, y: -1 }}
               whileTap={{ scale: 0.93 }}
               transition={SPRING.snappy}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/60 text-neutral-300 backdrop-blur-xl transition-colors duration-200 hover:border-orange-400/60 hover:text-white"
+              className="fv-liquid-glass inline-flex h-12 w-12 shrink-0 items-center justify-center self-start rounded-full text-neutral-200 transition-colors duration-200 hover:text-white sm:self-auto"
             >
               <InstagramIcon size={17} />
             </motion.a>
@@ -241,9 +227,9 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: DURATION.slow, ease: EASE.apple, delay: 0.45 }}
-        className="relative z-10 border-t border-white/10 bg-black/50 px-6 py-4 backdrop-blur-md md:px-12 lg:pl-24"
+        className="relative z-10 border-t border-white/10 bg-black/55 px-5 py-3.5 backdrop-blur-md sm:px-8 md:px-12 lg:pl-24"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between text-[11px] font-mono uppercase tracking-[0.22em] text-neutral-400">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 text-[10px] font-mono uppercase tracking-[0.12em] text-neutral-400 sm:text-[11px] sm:tracking-[0.22em]">
           <div className="flex items-center gap-3">
             <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-orange-500 to-blue-500" />
             <span>UI/UX · Development · Motion</span>
